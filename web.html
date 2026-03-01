@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nairobi Technical College - Empowering Tomorrow's Leaders</title>
+  <meta name="description" content="Nairobi Technical College offers world-class education in engineering, IT, business, health sciences and more. Join us today!"/>
+  
+  <!-- Favicon (you can replace with your own) -->
+  <link rel="icon" href="https://via.placeholder.com/32?text=NTC" type="image/x-icon"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /******************************
+     * RESET & GLOBAL STYLES
+     ******************************/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background: #f8f9fa;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Roboto', sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #e63946;
+      color: white;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #d00000;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(230,57,70,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e63946;
+      color: #e63946;
+    }
+
+    .btn-outline:hover {
+      background: #e63946;
+      color: white;
+    }
+
+    /******************************
+     * HEADER & NAVIGATION
+     ******************************/
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+      background: rgba(255,255,255,0.98);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1d3557;
+    }
+
+    .logo span {
+      color: #e63946;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: #e63946;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after,
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #e63946;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #1d3557;
+    }
+
+    /******************************
+     * HERO SECTION
+     ******************************/
+    #hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(29,53,87,0.75), rgba(29,53,87,0.85)),
+                  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+      color: white;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /******************************
+     * ABOUT SECTION
+     ******************************/
+    #about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    /******************************
+     * PROGRAMS / COURSES
+     ******************************/
+    #programs {
+      background: #f1faee;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .program-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .program-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .program-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .program-info {
+      padding: 28px;
+    }
+
+    .program-info h3 {
+      color: #1d3557;
+    }
+
+    /******************************
+     * ADMISSIONS
+     ******************************/
+    #admissions {
+      background: linear-gradient(135deg, #457b9d, #1d3557);
+      color: white;
+      text-align: center;
+    }
+
+    #admissions .btn {
+      background: white;
+      color: #1d3557;
+      font-size: 1.2rem;
+      padding: 18px 50px;
+      margin-top: 30px;
+    }
+
+    /******************************
+     * GALLERY
+     ******************************/
+    #gallery {
+      background: white;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.12);
+    }
+
+    /******************************
+     * EVENTS & TESTIMONIALS
+     ******************************/
+    #events-testimonials {
+      background: #f8f9fa;
+    }
+
+    .events-grid, .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 35px;
+      margin-top: 50px;
+    }
+
+    .event-card, .testimonial-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .testimonial-card {
+      font-style: italic;
+    }
+
+    .testimonial-card p {
+      margin-bottom: 20px;
+    }
+
+    .author {
+      font-weight: 600;
+      color: #e63946;
+      font-style: normal;
+    }
+
+    /******************************
+     * NEWS / BLOG PREVIEW
+     ******************************/
+    #news {
+      background: white;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .news-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      transition: all 0.4s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-12px);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .news-content {
+      padding: 25px;
+    }
+
+    /******************************
+     * CONTACT & MAP
+     ******************************/
+    #contact {
+      background: #1d3557;
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+    }
+
+    .contact-form textarea {
+      height: 160px;
+      resize: vertical;
+    }
+
+    iframe {
+      border-radius: 16px;
+      width: 100%;
+      height: 450px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /******************************
+     * FOOTER
+     ******************************/
+    footer {
+      background: #14213d;
+      color: #ddd;
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 30px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 30px 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 15px 0;
+        text-align: center;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .section-padding {
+        padding: 60px 0;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+
+      .btn {
+        padding: 12px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+         HEADER / NAVIGATION
+  ========================== -->
+  <header id="header">
+    <div class="container nav-container">
+      <div class="logo">Nairobi <span>Technical</span> College</div>
+      
+      <nav>
+        <ul id="nav-menu">
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#events-testimonials">Testimonials</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    </div>
+  </header>
+
+  <!-- ========================
+           HERO SECTION
+  ========================== -->
+  <section id="hero">
+    <div class="container hero-content">
+      <h1>Shape Your Future with Excellence</h1>
+      <p>Discover quality education, innovation, and opportunity at Nairobi Technical College – where dreams become achievements.</p>
+      <a href="#admissions" class="btn">Apply Now</a>
+      <a href="#programs" class="btn btn-outline" style="margin-left:20px;">Explore Programs</a>
+    </div>
+  </section>
+
+  <!-- ========================
+           ABOUT SECTION
+  ========================== -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <h2 style="text-align:center; font-size:2.8rem; color:#1d3557;">Who We Are</h2>
+      <p style="text-align:center; max-width:800px; margin:20px auto 60px; font-size:1.2rem;">
+        Founded in 1985, Nairobi Technical College has grown into one of Kenya's leading institutions of higher learning, 
+        committed to producing skilled, innovative, and ethical professionals ready to transform society.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Our Vision</h3>
+          <p>To be a global centre of excellence in technical and vocational education, research, and innovation.</p>
+
+          <h3>Our Mission</h3>
+          <p>To provide quality technical, vocational, and entrepreneurial training for self-reliance and global competitiveness.</p>
+
+          <h3>Core Values</h3>
+          <ul style="padding-left:20px; margin:20px 0;">
+            <li>Integrity & Ethics</li>
+            <li>Innovation & Creativity</li>
+            <li>Excellence & Quality</li>
+            <li>Inclusivity & Diversity</li>
+            <li>Teamwork & Collaboration</li>
+          </ul>
+        </div>
+
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="College Campus"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+         PROGRAMS / COURSES
+  ========================== -->
+  <section id="programs" class="section-padding">
+    <div class="container">
+      <h2 style="text-align:center; font-size:2.8rem;">Our Academic Programs</h2>
+      <p style="text-align:center; margin-bottom:50px;">Choose from a wide range of diploma, certificate, and professional courses.</p>
+
+      <div class="programs-grid">
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Engineering"/>
+          <div class="program-info">
+            <h3>Engineering & Technology</h3>
+            <p>Mechanical, Electrical, Civil, Automotive, Telecommunication, and more.</p>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="IT"/>
+          <div class="program-info">
+            <h3>Information Technology</h3>
+            <p>Software Development, Cybersecurity, Networking, Data Science, AI & Machine Learning.</p>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Business"/>
+          <div class="program-info">
+            <h3>Business & Entrepreneurship</h3>
+            <p>Accounting, Marketing, Human Resource, Supply Chain, Project Management.</p>
+          </div>
+        </div>
+
+        <!-- More program cards to increase length -->
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Health"/>
+          <div class="program-info">
+            <h3>Health Sciences</h3>
+            <p>Pharmacy, Nursing, Clinical Medicine, Public Health, Medical Laboratory.</p>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hospitality"/>
+          <div class="program-info">
+            <h3>Hospitality & Tourism</h3>
+            <p>Hotel Management, Travel & Tourism, Culinary Arts, Event Planning.</p>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Media"/>
+          <div class="program-info">
+            <h3>Media & Communication</h3>
+            <p>Journalism, Graphic Design, Film Production, Digital Marketing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+           ADMISSIONS CTA
+  ========================== -->
+  <section id="admissions" class="section-padding">
+    <div class="container" style="text-align:center;">
+      <h2 style="font-size:3rem;">Ready to Start Your Journey?</h2>
+      <p style="font-size:1.4rem; max-width:800px; margin:30px auto;">Applications for September 2026 intake are now open. Secure your spot today!</p>
+      <a href="#" class="btn">Apply Online</a>
+      <p style="margin-top:30px; font-size:1.1rem;">Admission Helpline: +254 700 000 111 | admissions@nairobitech.ac.ke</p>
+    </div>
+  </section>
+
+  <!-- ========================
+           GALLERY
+  ========================== -->
+  <section id="gallery" class="section-padding">
+    <div class="container">
+      <h2 style="text-align:center; font-size:2.8rem;">Campus Life in Pictures</h2>
+
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800" alt="Campus"/></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800" alt="Lab"/></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522202176988-66273c2b033f?w=800" alt="Students"/></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?w=800" alt="Library"/></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800" alt="Graduation"/></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Workshop"/></div>
+        <!-- Repeated for length -->
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800" alt="Engineering"/></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800" alt="Lecture"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       EVENTS & TESTIMONIALS
+  ========================== -->
+  <section id="events-testimonials" class="section-padding">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px;">
+        
+        <!-- Events -->
+        <div>
+          <h2>Upcoming Events</h2>
+          <div class="events-grid">
+            <div class="event-card">
+              <h4>Open Day 2026</h4>
+              <p><strong>Date:</strong> March 15, 2026<br><strong>Time:</strong> 9:00 AM - 4:00 PM</p>
+              <p>Join us to explore programs, meet faculty, and tour facilities.</p>
+            </div>
+            <div class="event-card">
+              <h4>Career Fair</h4>
+              <p><strong>Date:</strong> April 22, 2026<br><strong>Time:</strong> 10:00 AM - 3:00 PM</p>
+              <p>Connect with top employers and explore internship opportunities.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div>
+          <h2>What Our Students Say</h2>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <p>"NTC gave me the practical skills and confidence to start my own tech company right after graduation."</p>
+              <div class="author">— Jane Mwangi, Class of 2024</div>
+            </div>
+            <div class="testimonial-card">
+              <p>"The lecturers are industry experts and the facilities are world-class. Best decision I ever made."</p>
+              <div class="author">— Kevin Otieno, Electrical Engineering</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+           NEWS / BLOG PREVIEW
+  ========================== -->
+  <section id="news" class="section-padding">
+    <div class="container">
+      <h2 style="text-align:center; font-size:2.8rem;">Latest News & Updates</h2>
+
+      <div class="news-grid">
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=800" alt="News"/>
+          <div class="news-content">
+            <h3>New AI & Data Science Lab Launched</h3>
+            <p>February 10, 2026 — We are proud to unveil our state-of-the-art AI laboratory equipped with the latest GPU clusters...</p>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2b033f?w=800" alt="News"/>
+          <div class="news-content">
+            <h3>Student Team Wins National Robotics Competition</h3>
+            <p>January 28, 2026 — Congratulations to our Robotics Club for securing 1st place...</p>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800" alt="News"/>
+          <div class="news-content">
+            <h3>Partnership with Google Africa Announced</h3>
+            <p>December 15, 2025 — New training programs and certification opportunities coming soon...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+           CONTACT SECTION
+  ========================== -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      <h2 style="text-align:center; font-size:2.8rem; margin-bottom:20px;">Get in Touch</h2>
+      <p style="text-align:center; margin-bottom:50px;">We'd love to hear from you. Reach out with any questions!</p>
+
+      <div class="contact-grid">
+        <div>
+          <form class="contact-form">
+            <input type="text" placeholder="Your Full Name" required/>
+            <input type="email" placeholder="Your Email Address" required/>
+            <input type="tel" placeholder="Phone Number"/>
+            <textarea placeholder="Your Message..." required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+
+        <div>
+          <h3>Visit Us</h3>
+          <p><strong>Main Campus:</strong><br>
+          Ngong Road, Nairobi<br>
+          P.O. Box 12345-00100<br>
+          Nairobi, Kenya</p>
+
+          <p><strong>Phone:</strong> +254 700 000 111<br>
+          <strong>Email:</strong> info@nairobitech.ac.ke</p>
+
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.815!2d36.781!3d-1.298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f173c!5e0!3m2!1sen!2ske!4v1690000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+              FOOTER
+  ========================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:white; margin-bottom:20px;">Nairobi Technical College</h3>
+          <p>Empowering innovation through quality technical education since 1985.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul style="line-height:2.2;">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Student Portal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect With Us</h4>
+          <p>Email: info@nairobitech.ac.ke<br>Phone: +254 700 000 111</p>
+        </div>
+
+        <div>
+          <h4>Follow Us</h4>
+          <p>Facebook | Twitter | Instagram | LinkedIn | YouTube</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Nairobi Technical College. All Rights Reserved. | Designed with passion in Nairobi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================
+       SIMPLE JAVASCRIPT
+  ========================== -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+
+        // Close mobile menu after click
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.style.background = 'rgba(255,255,255,1)';
+        header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+      } else {
+        header.style.background = 'rgba(255,255,255,0.98)';
+      }
+    });
+  </script>
+
+</body>
+</html>
